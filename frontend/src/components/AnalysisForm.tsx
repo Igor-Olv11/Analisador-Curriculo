@@ -1,5 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { FileText, ShieldAlert, Sparkles, Upload } from 'lucide-react';
+import { ArrowRight, Upload } from 'lucide-react';
 import { api, ApiError } from '../services/api';
 import { AnalysisRecord } from '../types/api';
 
@@ -57,62 +57,70 @@ export function AnalysisForm({ onAnalyzed }: AnalysisFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5 print:hidden"
+      className="bg-white dossier-frame p-6 space-y-5 print:hidden"
     >
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-violet-400" />
-          <h2 className="text-lg font-semibold">Nova análise de aderência</h2>
-        </div>
+      <div className="flex items-center justify-between flex-wrap gap-3 border-b border-[#DCD8CE] pb-3">
+        <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0E1116]">
+          Nova comparação currículo × vaga
+        </h2>
 
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+        <div className="flex border-[1.5px] border-[#0E1116] text-[11px] font-bold uppercase tracking-wider">
           <button
             type="button"
             onClick={() => setInputMode('file')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              inputMode === 'file' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'
+            className={`px-3 py-1.5 transition-colors ${
+              inputMode === 'file'
+                ? 'bg-[#0E1116] text-white'
+                : 'bg-white text-[#555B66] hover:text-[#0E1116]'
             }`}
           >
-            Enviar PDF / DOCX
+            Arquivo PDF / DOCX
           </button>
           <button
             type="button"
             onClick={() => setInputMode('text')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              inputMode === 'text' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'
+            className={`px-3 py-1.5 border-l-[1.5px] border-[#0E1116] transition-colors ${
+              inputMode === 'text'
+                ? 'bg-[#0E1116] text-white'
+                : 'bg-white text-[#555B66] hover:text-[#0E1116]'
             }`}
           >
-            Colar texto
+            Texto
           </button>
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-slate-400 mb-1.5">
+        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#555B66] mb-1">
           Título da vaga (opcional)
         </label>
         <input
           type="text"
-          placeholder="Ex: Pessoa Desenvolvedora Backend Pleno (Node.js)"
+          placeholder="Ex: Desenvolvedor Backend Pleno (Node.js)"
           value={tituloVaga}
           onChange={(e) => setTituloVaga(e.target.value)}
           maxLength={160}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-500"
+          className="w-full px-3 py-2.5 bg-[#FAF9F6] border-[1.5px] border-[#0E1116] text-sm text-[#0E1116] placeholder-[#8C919C] focus:outline-none focus:bg-white focus:border-[#0047FF]"
         />
       </div>
 
       {inputMode === 'file' ? (
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1.5">
-            Arquivo do currículo (PDF, DOCX ou TXT — até 5 MB)
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#555B66] mb-1">
+            Currículo (PDF, DOCX ou TXT · máx. 5 MB)
           </label>
-          <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-700 hover:border-violet-500/70 rounded-xl p-6 cursor-pointer bg-slate-950/60 transition">
-            <Upload className="w-6 h-6 text-violet-400 mb-2" />
-            <span className="text-sm text-slate-300 font-medium">
-              {arquivo ? arquivo.name : 'Clique para selecionar o currículo'}
-            </span>
-            <span className="text-xs text-slate-500 mt-1">
-              O texto é extraído no backend e nunca armazenado em logs
+          <label className="flex items-center justify-between gap-4 border-[1.5px] border-[#0E1116] bg-[#EFECE6] hover:bg-[#E5E1D8] p-4 cursor-pointer transition-colors">
+            <div className="min-w-0">
+              <span className="block text-sm font-semibold text-[#0E1116] truncate">
+                {arquivo ? arquivo.name : 'Selecionar arquivo do currículo'}
+              </span>
+              <span className="block text-xs text-[#555B66] mt-0.5">
+                Texto extraído no backend, sem gravação em logs
+              </span>
+            </div>
+            <span className="px-3 py-1.5 bg-[#0E1116] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0">
+              <Upload className="w-3.5 h-3.5" />
+              Arquivo
             </span>
             <input
               type="file"
@@ -124,57 +132,51 @@ export function AnalysisForm({ onAnalyzed }: AnalysisFormProps) {
         </div>
       ) : (
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1.5">
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#555B66] mb-1">
             Texto do currículo *
           </label>
           <textarea
-            rows={6}
-            placeholder="Cole aqui as experiências, habilidades e formação do currículo..."
+            rows={5}
+            placeholder="Cole experiências, habilidades e formação..."
             value={curriculoTexto}
             onChange={(e) => setCurriculoTexto(e.target.value)}
             maxLength={15000}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-500 text-sm"
+            className="w-full px-3 py-2.5 bg-[#FAF9F6] border-[1.5px] border-[#0E1116] text-sm text-[#0E1116] placeholder-[#8C919C] focus:outline-none focus:bg-white focus:border-[#0047FF]"
           />
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-medium text-slate-400 mb-1.5">
+        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#555B66] mb-1">
           Descrição da vaga *
         </label>
         <textarea
-          rows={5}
+          rows={4}
           required
-          placeholder="Cole aqui os requisitos, stack técnica e responsabilidades da vaga..."
+          placeholder="Cole requisitos técnicos e responsabilidades da vaga..."
           value={vagaTexto}
           onChange={(e) => setVagaTexto(e.target.value)}
           maxLength={8000}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-500 text-sm"
+          className="w-full px-3 py-2.5 bg-[#FAF9F6] border-[1.5px] border-[#0E1116] text-sm text-[#0E1116] placeholder-[#8C919C] focus:outline-none focus:bg-white focus:border-[#0047FF]"
         />
       </div>
 
-      <div className="flex items-start gap-2.5 text-xs text-slate-400 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
-        <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-        <p>
-          <strong>Privacidade:</strong> Apenas o hash da entrada e o relatório JSON são salvos no
-          seu histórico. Você pode excluir qualquer análise permanentemente quando quiser.
-        </p>
-      </div>
-
       {error && (
-        <p className="text-sm text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">
-          {error}
-        </p>
+        <p className="text-xs font-medium text-white bg-[#C81E1E] px-3 py-2">{error}</p>
       )}
 
-      <div className="flex justify-end">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <p className="text-[11px] text-[#555B66]">
+          Privacidade: apenas o hash SHA-256 e o JSON de resultado são salvos.
+        </p>
+
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white font-medium text-sm transition"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0047FF] hover:bg-[#0E1116] disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider notch-tr transition-colors shrink-0"
         >
-          <FileText className="w-4 h-4" />
-          {loading ? 'Analisando com IA...' : 'Analisar aderência'}
+          {loading ? 'Analisando...' : 'Analisar aderência'}
+          <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </form>

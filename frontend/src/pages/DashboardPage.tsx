@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { History, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { api, ApiError } from '../services/api';
 import { AnalysisRecord } from '../types/api';
 import { Layout } from '../components/Layout';
@@ -63,22 +63,26 @@ export function DashboardPage() {
         </div>
 
         <aside className="lg:col-span-4 print:hidden">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl sticky top-24">
-            <div className="flex items-center gap-2 mb-4">
-              <History className="w-5 h-5 text-violet-400" />
-              <h2 className="font-semibold">Histórico de análises</h2>
+          <div className="bg-white dossier-frame sticky top-20">
+            <div className="px-4 py-3 border-b-[1.5px] border-[#0E1116] bg-[#EFECE6] flex items-center justify-between">
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#0E1116]">
+                Histórico
+              </h2>
+              <span className="text-[11px] tabular-mono font-bold text-[#555B66]">
+                {analyses.length}
+              </span>
             </div>
 
-            {error && <p className="text-xs text-rose-400 mb-3">{error}</p>}
+            {error && <p className="text-xs text-white bg-[#C81E1E] p-3">{error}</p>}
 
             {loading ? (
-              <p className="text-sm text-slate-400">Carregando...</p>
+              <p className="text-xs uppercase tracking-widest text-[#555B66] p-5">Carregando...</p>
             ) : analyses.length === 0 ? (
-              <p className="text-sm text-slate-500">
-                Nenhuma análise salva ainda. Envie seu primeiro currículo ao lado.
+              <p className="text-xs text-[#555B66] p-5">
+                Nenhuma análise salva ainda. Envie um currículo ao lado.
               </p>
             ) : (
-              <div className="space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
+              <div className="divide-y divide-[#DCD8CE] max-h-[620px] overflow-y-auto">
                 {analyses.map((item) => {
                   const active = selected?.id === item.id;
                   return (
@@ -88,21 +92,21 @@ export function DashboardPage() {
                         setSelected(item);
                         setIsCachedResult(false);
                       }}
-                      className={`p-3.5 rounded-xl border cursor-pointer transition flex items-start justify-between gap-2 ${
+                      className={`p-3.5 cursor-pointer transition-colors flex items-start justify-between gap-2 ${
                         active
-                          ? 'bg-violet-500/15 border-violet-500/50'
-                          : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                          ? 'bg-[#EFECE6] border-l-4 border-l-[#0047FF]'
+                          : 'bg-white hover:bg-[#FAF9F6]'
                       }`}
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-100 truncate">
+                        <p className="text-sm font-semibold text-[#0E1116] truncate">
                           {item.titulo_vaga}
                         </p>
-                        <div className="flex items-center gap-2 mt-1 text-xs text-slate-400">
-                          <span className="font-semibold text-violet-300">
+                        <div className="flex items-center gap-2 mt-1 text-[11px] tabular-mono text-[#555B66]">
+                          <span className="font-bold text-[#0047FF]">
                             {item.resultado_json.nota}/100
                           </span>
-                          <span>•</span>
+                          <span>·</span>
                           <span>{new Date(item.criado_em).toLocaleDateString('pt-BR')}</span>
                         </div>
                       </div>
@@ -114,7 +118,7 @@ export function DashboardPage() {
                           handleDelete(item.id);
                         }}
                         title="Excluir análise"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 shrink-0"
+                        className="p-1.5 text-[#555B66] hover:text-[#C81E1E] shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
